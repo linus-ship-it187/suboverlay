@@ -1,0 +1,21 @@
+{
+ "goals": [
+  {
+   "subs": 100,
+   "reward": "hot chip"
+  },
+  {
+   "subs": 200,
+   "reward": "jellybean"
+  }
+ ],
+ "timer": {
+  "startMin": 180,
+  "t1": 5,
+  "t2": 10,
+  "t3": 25,
+  "paused": false,
+  "nonce": 1796911551535
+ },
+ "minus1": true
+}
