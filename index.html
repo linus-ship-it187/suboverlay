@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Sub-Goal Overlay</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&display=swap">
+<style>
+html,body{margin:0;background:transparent;font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;color:#123a6b}
+#stage{display:flex;gap:36px;align-items:flex-start;padding:14px 20px}
+.box{width:420px;box-sizing:border-box;padding:10px;background:#eef4f8;border:3px solid #1d4f91;border-radius:5px;box-shadow:6px 6px 0 #1d4f91}
+.in{box-sizing:border-box;padding:12px 16px 12px;border:2px dashed #9db9d6;border-radius:3px}
+#tbox{transform:rotate(-.7deg)}#gbox{transform:rotate(.5deg)}
+.lbl{font-size:18px;font-weight:600;color:#1d4f91;display:flex;justify-content:space-between}
+#timer{font-size:76px;font-weight:800;line-height:.95;margin:2px 0 6px;font-variant-numeric:tabular-nums}
+#chartwrap{position:relative;width:368px;height:106px}
+#bear{position:absolute;left:314px;top:30px;width:54px;height:50px;box-sizing:border-box;border-radius:6px;image-rendering:pixelated;transform:rotate(-6deg);transition:top .2s linear}
+.hd{display:flex;justify-content:space-between;align-items:baseline;font-size:26px;font-weight:800}
+.hd span{font-size:24px;color:#1d4f91}
+.g{margin-top:10px}.gt{display:flex;justify-content:space-between;align-items:baseline}
+.gt b{font-size:21px;font-weight:800}.gt span{font-size:16px;font-weight:600;color:#1d4f91}
+.rw{font-size:16px;font-weight:600;color:#3b5a85}
+.bar{height:13px;margin-top:4px;background:#cfdbe6;border:2px solid #1d4f91;border-radius:3px;overflow:hidden}
+.bar i{display:block;height:13px;background:#2f8cff;box-shadow:inset 0 3px 0 rgba(255,255,255,.35);transition:width 1s}
+#status{position:fixed;left:14px;bottom:4px;font-size:15px;font-weight:600;color:#fff;text-shadow:0 1px 3px #000}
+.v-bear svg{display:none}.v-bear #bear{left:0}.v-bear #chartwrap{width:60px}
+.v-timer #gbox,.v-goals #tbox,.v-bear #gbox,.v-bear .lbl,.v-bear #timer{display:none}
+.v-bear .box{background:none;border:0;box-shadow:none;padding:0;transform:none}.v-bear .in{border:0;padding:0}
+#gear{position:fixed;top:4px;right:8px;font-size:20px;cursor:pointer;opacity:0;color:#fff}body:hover #gear{opacity:.7}
+#panel{display:none;position:fixed;inset:0;background:rgba(20,24,34,.97);color:#fff;padding:16px;overflow:auto;box-sizing:border-box;font-family:Arial,sans-serif;font-size:14px}
+#panel h2{margin:0 0 4px}#panel h3{margin:16px 0 4px;color:#8cc4ff}
+#panel input[type=text],#panel input[type=number]{padding:7px;border-radius:5px;border:1px solid #555;background:#222;color:#fff;box-sizing:border-box}
+#panel .w{width:100%}#panel input[type=number]{width:70px}
+.er{display:flex;gap:6px;margin:4px 0}.er .gx{flex:1}.er .gs{width:80px}
+#panel button{margin:8px 6px 0 0;padding:8px 12px;border:0;border-radius:5px;background:#2f8cff;color:#fff;font-weight:700;cursor:pointer}
+#panel small{display:block;margin-top:10px;opacity:.7;line-height:1.4}code{background:#333;padding:1px 4px;border-radius:3px}
+</style>
+</head>
+<body>
+<div id="stage">
+ <div class="box" id="tbox"><div class="in">
+  <div class="lbl"><span>Subathon</span><span id="tadd"></span></div>
+  <div id="timer">00:00:00</div>
+  <div id="chartwrap">
+   <svg viewBox="0 0 376 108" width="368" height="106" role="img" aria-label="Diagramm: Der Eisbär steigt bei jedem neuen Sub nach oben und sinkt danach wieder ab">
+    <line x1="2" y1="102" x2="374" y2="103" stroke="#9db9d6" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>
+    <polyline id="line" fill="none" stroke="#2f8cff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+   </svg>
+   <img id="bear" src="bear.png" alt="Eisbär">
+  </div>
+ </div></div>
+ <div class="box" id="gbox"><div class="in">
+  <div class="hd"><span style="color:#123a6b">Sub Goals</span><span id="cnt">– Subs</span></div>
+  <div id="goals"></div>
+ </div></div>
+</div>
+<div id="status"></div>
+<div id="gear" title="Einstellungen">⚙</div>
+
+<div id="panel">
+ <h2>Einstellungen</h2>
+ <h3>Sub Goals</h3><div id="ge"></div><button id="addg">+ Goal hinzufügen</button>
+ <div><label><input type="checkbox" id="minus1"> Eigenen „Sub“ des Streamers nicht mitzählen</label></div>
+ <h3>Subathon-Timer</h3>
+ <div>Startzeit: <input type="number" id="sh" min="0"> Std <input type="number" id="sm" min="0"> Min</div>
+ <div style="margin-top:6px">Minuten pro Sub: Tier 1 <input type="number" id="t1" min="0" step="0.5"> Tier 2 <input type="number" id="t2" min="0" step="0.5"> Tier 3 <input type="number" id="t3" min="0" step="0.5"></div>
+ <button id="start">Timer starten / neu starten</button><button id="pause" style="background:#555">Pause</button><button id="test" style="background:#555">Test-Sub (Tier 1)</button>
+ <h3>Verbindung</h3>
+ <div>Twitch Client-ID</div><input type="text" class="w" id="cid" placeholder="Client-ID deiner Twitch-App">
+ <div style="margin-top:6px">GitHub-Token (damit Änderungen auch in OBS ankommen)</div><input type="text" class="w" id="ghtoken" placeholder="github_pat_..." autocomplete="off">
+ <div id="ghmsg" style="margin-top:8px"></div>
+ <button id="save">Speichern</button><button id="login" style="background:#6a3fd0">Mit Twitch verbinden</button><button id="copylink" style="background:#2a7a4b">Link für OBS erzeugen</button><button id="close" style="background:#444">Schließen</button>
+ <input type="text" class="w" id="link" readonly placeholder="Timer-Link (mit Eisbär auf der Linie)" style="margin-top:8px">
+ <input type="text" class="w" id="link2" readonly placeholder="Goals-Link (OBS-Quelle 2)" style="margin-top:6px">
+ <input type="text" class="w" id="link3" readonly placeholder="Eisbär-Link (nur der Bär, frei verschiebbar)" style="margin-top:6px">
+ <small>Redirect-URL deiner Twitch-App: <code id="redir"></code><br>Den OBS-Link enthält deinen Twitch-Login – nicht teilen. Goals, Belohnungen und Timer-Einstellungen liegen in <code>config.json</code> im Repo, das Overlay in OBS holt sie sich alle 10 Sekunden.</small>
+</div>
+
+<script>
+const $=i=>document.getElementById(i), Q=new URLSearchParams(location.search);
+const V=Q.get('view')||'both';
+document.body.className='v-'+V;
+function get(k,d=''){ if(Q.has(k)) return Q.get(k); try{return localStorage.getItem(k)??d}catch(e){return d} }
+function set(k,v){ try{localStorage.setItem(k,v)}catch(e){} }
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const redirect=location.origin+location.pathname.replace(/index\.html$/,'').replace(/([^/])$/,'$1/'); $('redir').textContent=redirect;
+
+if(location.hash.includes('access_token')){
+  const p=new URLSearchParams(location.hash.slice(1));
+  if(p.get('access_token')) set('token',p.get('access_token'));
+  history.replaceState(null,'',location.pathname+location.search);
+}
+
+const DEF={goals:[{subs:100,reward:''}],timer:{startMin:180,t1:5,t2:10,t3:25,paused:false,nonce:0},minus1:true};
+function norm(c){ c=c||{}; return {goals:Array.isArray(c.goals)?c.goals:DEF.goals, timer:{...DEF.timer,...(c.timer||{})}, minus1:c.minus1!==false,test:c.test||0}; }
+let cfg; try{ cfg=norm(JSON.parse(get('cfg','null'))) }catch(e){ cfg=norm(null) }
+const m1=()=>Q.has('minus1')?Q.get('minus1')==='1':cfg.minus1;
+let subs=null, broadcasterId=null, ws=null, hold=0, lastSubs=null, esReady=false;
+
+/* ---------- Goals ---------- */
+function renderGoals(){
+  const g=cfg.goals.filter(x=>x.subs>0).sort((a,b)=>a.subs-b.subs);
+  $('cnt').textContent=(subs===null?'–':subs)+' Subs';
+  const done=subs===null?0:g.filter(x=>subs>=x.subs).length;
+  const st=Math.max(0,Math.min(done-1,g.length-3));
+  $('goals').innerHTML=g.slice(st,st+3).map(x=>{
+    const ok=subs!==null&&subs>=x.subs, p=subs===null?0:Math.min(100,subs/x.subs*100);
+    return '<div class="g"><div class="gt"><b>'+x.subs+' Subs</b><span>'+(ok?'geschafft':(subs===null?'–':subs)+' / '+x.subs)+'</span></div>'
+      +(x.reward?'<div class="rw">Belohnung: '+esc(x.reward)+'</div>':'')+'<div class="bar"><i style="width:'+p+'%"></i></div></div>';
+  }).join('');
+}
+
+/* ---------- Twitch API ---------- */
+async function api(url){
+  const r=await fetch(url,{headers:{'Authorization':'Bearer '+get('token'),'Client-Id':get('cid')}});
+  if(r.status===401) throw new Error('auth');
+  if(!r.ok) throw new Error('http '+r.status);
+  return r.json();
+}
+async function refresh(){
+  if(!get('token')||!get('cid')){ $('status').textContent='Nicht verbunden – ⚙ öffnen'; return; }
+  try{
+    if(!broadcasterId) broadcasterId=(await api('https://api.twitch.tv/helix/users')).data[0].id;
+    const d=await api('https://api.twitch.tv/helix/subscriptions?broadcaster_id='+broadcasterId+'&first=1');
+    subs=Math.max(0,d.total-(m1()?1:0));
+    if(lastSubs!==null&&subs>lastSubs&&!esReady&&V!=='goals') for(let i=0;i<Math.min(subs-lastSubs,10);i++) onSub('1000');
+    lastSubs=subs;
+    if($('status').textContent.startsWith('Login')||$('status').textContent.startsWith('Nicht')||$('status').textContent.startsWith('Fehler')) $('status').textContent='';
+    renderGoals();
+    if(!ws&&V!=='goals') connectES();
+  }catch(e){ $('status').textContent=e.message==='auth'?'Login abgelaufen – ⚙ → neu verbinden':'Fehler beim Abrufen ('+e.message+')'; }
+}
+
+/* ---------- EventSub (Live-Subs) ---------- */
+const seen=new Set();
+function flash(msg,ms){ $('status').textContent=msg; if(ms) setTimeout(()=>{ if($('status').textContent===msg) $('status').textContent=''; },ms); }
+function connectES(url){
+  const s=new WebSocket(url||'wss://eventsub.wss.twitch.tv/ws'); ws=s;
+  s.onmessage=async ev=>{
+    const m=JSON.parse(ev.data), t=m.metadata.message_type;
+    if(t==='session_welcome'&&!url){
+      let bad=0;
+      for(const type of ['channel.subscribe','channel.subscription.message']){
+        try{
+          const r=await fetch('https://api.twitch.tv/helix/eventsub/subscriptions',{method:'POST',
+            headers:{'Authorization':'Bearer '+get('token'),'Client-Id':get('cid'),'Content-Type':'application/json'},
+            body:JSON.stringify({type,version:'1',condition:{broadcaster_user_id:broadcasterId},transport:{method:'websocket',session_id:m.payload.session.id}})});
+          if(!r.ok) bad=r.status;
+        }catch(e){}
+      }
+      esReady=!bad; flash(bad?'Live-Subs nicht verbunden (HTTP '+bad+')':'Live-Subs verbunden ✓',bad?0:20000);
+    } else if(t==='session_reconnect'){
+      s.onclose=null; connectES(m.payload.session.reconnect_url); s.close();
+    } else if(t==='notification'){
+      if(seen.has(m.metadata.message_id)) return; seen.add(m.metadata.message_id);
+      onSub(m.payload.event.tier);
+    }
+  };
+  s.onclose=()=>{ ws=null; esReady=false; setTimeout(()=>{ if(!ws) connectES() },5000); };
+}
+function onSub(tier){
+  const n=Math.min(3,Math.max(1,Math.round((parseInt(tier,10)||1000)/1000)));
+  const min=parseFloat(cfg.timer['t'+n])||0;
+  addTime(min*60000); target=Math.min(2.2,target+1.1);
+  if(T.nonce===0) flash('Timer läuft noch nicht – im ⚙ „Timer starten“ drücken',6000);
+  if(min>0&&T.nonce>0){ $('tadd').textContent='+'+min+' Min'; clearTimeout(onSub.h); onSub.h=setTimeout(()=>$('tadd').textContent='',4000); }
+  setTimeout(refresh,3000);
+}
+
+/* ---------- Subathon-Timer ---------- */
+let T; try{ T=JSON.parse(get('tstate','null')) }catch(e){}
+if(!T||typeof T.nonce!=='number') T={nonce:0,end:null,left:cfg.timer.startMin*60000};
+function addTime(ms){ if(T.nonce>0){ if(T.end!==null) T.end+=ms; else T.left+=ms; } }
+const p2=n=>String(n).padStart(2,'0'); let tc=0;
+function tick(){
+  const now=Date.now(), c=cfg.timer;
+  if(c.nonce!==T.nonce){ T={nonce:c.nonce,end:null,left:c.startMin*60000}; if(c.nonce>0&&!c.paused){T.end=now+T.left;T.left=null;} }
+  if(T.nonce===0) T.left=c.startMin*60000;
+  else if(c.paused&&T.end!==null){ T.left=Math.max(0,T.end-now); T.end=null; }
+  else if(!c.paused&&T.end===null&&T.left>0){ T.end=now+T.left; T.left=null; }
+  const rem=T.end!==null?Math.max(0,T.end-now):T.left, s=Math.floor(rem/1000);
+  $('timer').textContent=p2(Math.floor(s/3600))+':'+p2(Math.floor(s/60)%60)+':'+p2(s%60);
+  if(++tc%4===0) set('tstate',JSON.stringify(T));
+}
+
+/* ---------- Diagramm + Eisbär ---------- */
+const N=58; const pts=Array(N).fill(0); let target=0, disp=0;
+function chart(){
+  target*=0.97; if(target<0.02) target=0;
+  disp+=(target-disp)*0.3; pts.shift(); pts.push(disp);
+  $('line').setAttribute('points',pts.map((v,i)=>(4+i*346/(N-1)).toFixed(1)+','+(96-v*22).toFixed(1)).join(' '));
+  $('bear').style.top=((96-disp*22)*0.979-42)+'px';
+}
+
+/* ---------- Config (GitHub) ---------- */
+const API=()=>{ const o=location.hostname.split('.')[0], r=location.pathname.split('/').filter(Boolean)[0]; return r?'https://api.github.com/repos/'+o+'/'+r+'/contents/config.json':null; };
+async function loadCfg(){
+  if(Date.now()<hold) return; const a=API(); if(!a) return;
+  try{
+    const r=await fetch(a,{cache:'no-cache',headers:{'Accept':'application/vnd.github+json'}}); if(!r.ok) return;
+    const t=decodeURIComponent(escape(atob((await r.json()).content.replace(/\s/g,''))));
+    cfg=norm(JSON.parse(t)); set('cfg',JSON.stringify(cfg)); renderGoals();
+    if(V!=='goals'&&cfg.test>Date.now()-60000&&String(cfg.test)!==get('lasttest'+V)){ set('lasttest'+V,String(cfg.test)); onSub('1000'); }
+  }catch(e){}
+}
+async function pushCfg(){
+  const a=API(); if(!a) throw new Error('Repo-Name aus der Adresse nicht erkennbar');
+  const h={'Authorization':'Bearer '+get('ghtoken'),'Accept':'application/vnd.github+json'};
+  let sha; const r=await fetch(a,{headers:h,cache:'no-store'});
+  if(r.ok) sha=(await r.json()).sha; else if(r.status!==404) throw new Error('GitHub '+r.status+' – Token/Rechte prüfen');
+  const body={message:'Overlay-Einstellungen',content:btoa(unescape(encodeURIComponent(JSON.stringify(cfg,null,1))))};
+  if(sha) body.sha=sha;
+  const w=await fetch(a,{method:'PUT',headers:h,body:JSON.stringify(body)});
+  if(!w.ok) throw new Error('GitHub '+w.status+' – Token/Rechte prüfen');
+}
+
+/* ---------- Einstellungen ---------- */
+function addRow(s,r){
+  const d=document.createElement('div'); d.className='er';
+  d.innerHTML='<input type="number" class="gs" min="1" placeholder="Subs" value="'+esc(s)+'"><input type="text" class="gx" placeholder="Belohnung" value="'+esc(r)+'"><button class="gd" style="background:#a33;margin:0">✕</button>';
+  d.querySelector('.gd').onclick=()=>d.remove(); $('ge').appendChild(d);
+}
+function fillForm(){
+  $('ge').innerHTML=''; cfg.goals.forEach(x=>addRow(x.subs,x.reward||''));
+  const m=cfg.timer.startMin; $('sh').value=Math.floor(m/60); $('sm').value=m%60;
+  ['t1','t2','t3'].forEach(k=>$(k).value=cfg.timer[k]);
+  $('minus1').checked=cfg.minus1; $('cid').value=get('cid'); $('ghtoken').value=get('ghtoken');
+  $('pause').textContent=cfg.timer.paused?'Weiter':'Pause';
+}
+function readForm(){
+  cfg.goals=[...$('ge').children].map(d=>({subs:parseInt(d.querySelector('.gs').value,10)||0,reward:d.querySelector('.gx').value.trim()})).filter(x=>x.subs>0);
+  cfg.timer.startMin=(parseInt($('sh').value,10)||0)*60+(parseInt($('sm').value,10)||0);
+  ['t1','t2','t3'].forEach(k=>cfg.timer[k]=parseFloat($(k).value)||0);
+  cfg.minus1=$('minus1').checked; set('cid',$('cid').value.trim()); set('ghtoken',$('ghtoken').value.trim());
+}
+async function saveAll(){
+  readForm(); set('cfg',JSON.stringify(cfg)); hold=Date.now()+15000; renderGoals(); refresh();
+  $('pause').textContent=cfg.timer.paused?'Weiter':'Pause';
+  if(get('ghtoken')){
+    $('ghmsg').textContent='Speichere auf GitHub …';
+    try{ await pushCfg(); $('ghmsg').textContent='Gespeichert ✓ – OBS zeigt es in wenigen Sekunden.'; }
+    catch(e){ $('ghmsg').textContent='Fehler: '+e.message; }
+  } else $('ghmsg').textContent='Nur in diesem Browser gespeichert – für OBS bitte GitHub-Token eintragen.';
+}
+$('gear').onclick=()=>{ fillForm(); $('panel').style.display='block'; };
+$('close').onclick=()=>$('panel').style.display='none';
+$('addg').onclick=()=>addRow('','');
+$('save').onclick=saveAll;
+$('start').onclick=()=>{ readForm(); cfg.timer.nonce=Date.now(); cfg.timer.paused=false; saveAll(); };
+$('pause').onclick=()=>{ readForm(); cfg.timer.paused=!cfg.timer.paused; saveAll(); };
+$('test').onclick=()=>{ readForm(); cfg.test=Date.now(); set('lasttest'+V,String(cfg.test)); onSub('1000'); saveAll(); };
+$('login').onclick=()=>{
+  const cid=$('cid').value.trim(); if(!cid){ alert('Bitte zuerst die Client-ID eintragen.'); return; }
+  readForm(); set('cfg',JSON.stringify(cfg));
+  location.href='https://id.twitch.tv/oauth2/authorize?response_type=token&client_id='+encodeURIComponent(cid)
+    +'&redirect_uri='+encodeURIComponent(redirect)+'&scope='+encodeURIComponent('channel:read:subscriptions');
+};
+$('copylink').onclick=()=>{
+  if(!get('token')||!get('cid')){ alert('Erst mit Twitch verbinden, dann den Link erzeugen.'); return; }
+  const url=redirect+'?cid='+encodeURIComponent(get('cid'))+'&token='+encodeURIComponent(get('token'))+'&minus1='+(m1()?'1':'0');
+  $('link').value=url+'&view=timer'; $('link2').value=url+'&view=goals'; $('link3').value=url+'&view=bear'; $('link').select();
+};
+
+/* ---------- Start ---------- */
+if(V==='timer') $('gbox').style.display='none';
+if(V==='goals') $('tbox').style.display='none';
+renderGoals();
+if(V==='both'||V==='timer'){ tick(); setInterval(tick,250); }
+if(V!=='goals') setInterval(chart,200);
+loadCfg(); refresh(); flash('Overlay v3',8000);
+setInterval(refresh,15000); setInterval(loadCfg,10000);
+if(!get('token')||!get('cid')){ fillForm(); $('panel').style.display='block'; }
+</script>
+</body>
+</html>
