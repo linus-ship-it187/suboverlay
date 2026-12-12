@@ -1,5 +1,10 @@
 {
- "goals": [],
+ "goals": [
+  {
+   "subs": 195,
+   "reward": "eier von linus lecken"
+  }
+ ],
  "timer": {
   "startMin": 180,
   "t1": 3,
@@ -10,5 +15,5 @@
  },
  "minus1": true,
  "test": 1797083080427,
- "ts": 1797083298783
+ "ts": 1797083330106
 }
