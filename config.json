@@ -15,13 +15,13 @@
   "bits": 1,
   "happy": false,
   "happyMult": 2,
-  "paused": true,
-  "nonce": 1798380135520
+  "paused": false,
+  "nonce": 1798380243034
  },
  "minus1": true,
  "test": {
   "n": 1798380131982,
   "k": "prime"
  },
- "ts": 1798380144471
+ "ts": 1798380243034
 }
