@@ -17,7 +17,7 @@
   "prime": 5,
   "follow": 1,
   "bits": 1,
-  "happy": false,
+  "happy": true,
   "happyMult": 2,
   "paused": false,
   "nonce": 1798501162291
@@ -27,5 +27,5 @@
   "n": 1798501837821,
   "k": "follow"
  },
- "ts": 1798501837821
+ "ts": 1798501882041
 }
