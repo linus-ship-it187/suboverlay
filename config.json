@@ -1,36 +1,40 @@
 {
  "goals": [
   {
-   "subs": 150,
+   "subs": 200,
    "reward": "Rohes Ei"
   },
   {
-   "subs": 100,
+   "subs": 150,
    "reward": "1h Maid Kostüm"
   },
   {
-   "subs": 200,
+   "subs": 250,
    "reward": "2x Wachstreifen"
   },
   {
-   "subs": 250,
+   "subs": 300,
    "reward": "Eisbaden"
   },
   {
-   "subs": 300,
+   "subs": 350,
    "reward": "Bean Challange"
   },
   {
-   "subs": 350,
+   "subs": 400,
    "reward": "Spicy Ramen"
   },
   {
-   "subs": 400,
+   "subs": 450,
    "reward": "1000 Jahre alte Eier"
   },
   {
-   "subs": 450,
+   "subs": 500,
    "reward": "Haare Färben"
+  },
+  {
+   "subs": 100,
+   "reward": "1h 5 Pullies"
   }
  ],
  "timer": {
@@ -51,5 +55,5 @@
   "n": 1798546432873,
   "k": "t3"
  },
- "ts": 1798547044926
+ "ts": 1798547353825
 }
