@@ -10,13 +10,13 @@
   }
  ],
  "timer": {
-  "startMin": 180,
-  "t1": 3,
-  "t2": 10,
-  "t3": 25,
-  "prime": 5,
+  "startMin": 720,
+  "t1": 10,
+  "t2": 15,
+  "t3": 20,
+  "prime": 10,
   "follow": 1,
-  "bits": 1,
+  "bits": 2,
   "happy": true,
   "happyMult": 2,
   "paused": true,
@@ -24,8 +24,8 @@
  },
  "minus1": true,
  "test": {
-  "n": 1798545551236,
-  "k": "follow"
+  "n": 1798545868257,
+  "k": "t1"
  },
- "ts": 1798545840062
+ "ts": 1798545868258
 }
