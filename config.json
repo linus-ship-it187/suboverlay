@@ -1,12 +1,36 @@
 {
  "goals": [
   {
-   "subs": 195,
-   "reward": "eier von linus lecken"
+   "subs": 150,
+   "reward": "Rohes Ei"
   },
   {
-   "subs": 123,
-   "reward": "eier lecken"
+   "subs": 100,
+   "reward": "1h Maid Kostüm"
+  },
+  {
+   "subs": 200,
+   "reward": "2x Wachstreifen"
+  },
+  {
+   "subs": 250,
+   "reward": "Eisbaden"
+  },
+  {
+   "subs": 300,
+   "reward": "Bean Challange"
+  },
+  {
+   "subs": 350,
+   "reward": "Spicy Ramen"
+  },
+  {
+   "subs": 400,
+   "reward": "1000 Jahre alte Eier"
+  },
+  {
+   "subs": 450,
+   "reward": "Haare Färben"
   }
  ],
  "timer": {
@@ -20,12 +44,12 @@
   "happy": false,
   "happyMult": 2,
   "paused": false,
-  "nonce": 1798546040411
+  "nonce": 1798547011767
  },
  "minus1": true,
  "test": {
   "n": 1798546432873,
   "k": "t3"
  },
- "ts": 1798546452714
+ "ts": 1798547011768
 }
