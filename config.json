@@ -43,13 +43,13 @@
   "bits": 1,
   "happy": false,
   "happyMult": 2,
-  "paused": true,
-  "nonce": 1798547019435
+  "paused": false,
+  "nonce": 1798547027369
  },
  "minus1": true,
  "test": {
   "n": 1798546432873,
   "k": "t3"
  },
- "ts": 1798547021671
+ "ts": 1798547027369
 }
