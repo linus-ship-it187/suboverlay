@@ -19,7 +19,7 @@
   "bits": 2,
   "happy": true,
   "happyMult": 2,
-  "paused": true,
+  "paused": false,
   "nonce": 1798545769999
  },
  "minus1": true,
@@ -27,5 +27,5 @@
   "n": 1798545868257,
   "k": "t1"
  },
- "ts": 1798545868258
+ "ts": 1798545877909
 }
