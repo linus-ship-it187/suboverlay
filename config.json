@@ -34,7 +34,7 @@
   },
   {
    "subs": 100,
-   "reward": "1h 5 Pullies"
+   "reward": "Liebesgedicht an die Mods"
   }
  ],
  "timer": {
@@ -47,7 +47,7 @@
   "bits": 1,
   "happy": false,
   "happyMult": 2,
-  "paused": true,
+  "paused": false,
   "nonce": 1798547037973
  },
  "minus1": true,
@@ -55,5 +55,5 @@
   "n": 1798546432873,
   "k": "t3"
  },
- "ts": 1798547417497
+ "ts": 1798547671666
 }
