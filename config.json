@@ -17,15 +17,15 @@
   "prime": 5,
   "follow": 1,
   "bits": 1,
-  "happy": true,
+  "happy": false,
   "happyMult": 2,
   "paused": false,
-  "nonce": 1798545524052
+  "nonce": 1798545593679
  },
  "minus1": true,
  "test": {
   "n": 1798545551236,
   "k": "follow"
  },
- "ts": 1798545583758
+ "ts": 1798545593679
 }
