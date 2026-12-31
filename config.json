@@ -1,10 +1,6 @@
 {
  "goals": [
   {
-   "subs": 50,
-   "reward": "Liebesgedicht an die mods"
-  },
-  {
    "subs": 100,
    "reward": "Wachstreifen"
   },
@@ -45,7 +41,7 @@
   "prime": 10,
   "follow": 1,
   "bits": 2,
-  "happy": false,
+  "happy": true,
   "happyMult": 2,
   "paused": false,
   "nonce": 1798547037973
@@ -55,5 +51,5 @@
   "n": 1798546432873,
   "k": "t3"
  },
- "ts": 1798740074760
+ "ts": 1798741018854
 }
