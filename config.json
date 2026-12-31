@@ -35,10 +35,6 @@
   {
    "subs": 600,
    "reward": "Haare Färben"
-  },
-  {
-   "subs": 1000,
-   "reward": "Glatze"
   }
  ],
  "timer": {
@@ -48,7 +44,7 @@
   "t3": 20,
   "prime": 10,
   "follow": 1,
-  "bits": 1,
+  "bits": 2,
   "happy": false,
   "happyMult": 2,
   "paused": true,
@@ -59,5 +55,5 @@
   "n": 1798546432873,
   "k": "t3"
  },
- "ts": 1798675525369
+ "ts": 1798736395901
 }
