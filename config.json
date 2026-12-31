@@ -41,7 +41,7 @@
   "prime": 10,
   "follow": 1,
   "bits": 2,
-  "happy": false,
+  "happy": true,
   "happyMult": 2,
   "paused": false,
   "nonce": 1798547037973
@@ -51,5 +51,5 @@
   "n": 1798546432873,
   "k": "t3"
  },
- "ts": 1798741609537
+ "ts": 1798742654649
 }
