@@ -1,18 +1,6 @@
 {
  "goals": [
   {
-   "subs": 100,
-   "reward": "Wachstreifen"
-  },
-  {
-   "subs": 150,
-   "reward": "Salt Chip"
-  },
-  {
-   "subs": 200,
-   "reward": "Maid Kostüm 1h"
-  },
-  {
    "subs": 250,
    "reward": "1000 Jahre alte Eier"
   },
@@ -51,5 +39,5 @@
   "n": 1798546432873,
   "k": "t3"
  },
- "ts": 1798743871717
+ "ts": 1798761412918
 }
