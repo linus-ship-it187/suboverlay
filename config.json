@@ -1,10 +1,6 @@
 {
  "goals": [
   {
-   "subs": 250,
-   "reward": "1000 Jahre alte Eier"
-  },
-  {
    "subs": 300,
    "reward": "3x Wachstreifen"
   },
@@ -39,5 +35,5 @@
   "n": 1798546432873,
   "k": "t3"
  },
- "ts": 1798797537406
+ "ts": 1798844183536
 }
