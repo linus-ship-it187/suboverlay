@@ -18,7 +18,7 @@
   }
  ],
  "timer": {
-  "startMin": 721,
+  "startMin": 1861,
   "t1": 10,
   "t2": 15,
   "t3": 20,
@@ -28,12 +28,12 @@
   "happy": false,
   "happyMult": 2,
   "paused": false,
-  "nonce": 1798547037973
+  "nonce": 1798888719772
  },
  "minus1": true,
  "test": {
   "n": 1798546432873,
   "k": "t3"
  },
- "ts": 1798844183536
+ "ts": 1798888719773
 }
